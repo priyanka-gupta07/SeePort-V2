@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,26 +8,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
-    rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
   <main class="app-shell">
     <section class="hero" aria-label="Choice of the day">
-      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
-        poster="assets/images/hero-scene.jpg">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-scene.jpg">
         <source src="assets/videos/todays-pick.mp4" type="video/mp4">
       </video>
-
       <div class="hero-scrim"></div>
 
       <header class="topbar">
         <a class="brand" href="#">See<span>Port</span><i>.</i></a>
-
         <nav class="main-nav">
           <a class="active" href="#">Home</a>
           <a href="#recently-watched">Library</a>
@@ -49,35 +41,24 @@
               <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path>
             </svg>
           </button>
-
           <button class="profile" aria-label="Profile menu">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces"
-              alt="Profile">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="Profile">
             <span>⌄</span>
           </button>
         </div>
       </header>
-
 
       <div class="hero-copy">
         <div class="eyebrow-row">
           <span class="pick-pill"><b>✦</b> TODAY'S PICK</span>
           <span class="selected-label">Selected for you</span>
         </div>
-
         <h1 id="heroTitle">Loading...</h1>
-
-        <p class="hero-description" id="heroDescription">
-          Finding your next story...
-        </p>
-
+        <p class="hero-description" id="heroDescription">Finding your next story...</p>
         <div class="metadata" id="heroMetadata"></div>
-
         <div class="hero-buttons">
-          <button class="explore-button" id="exploreTitle">
-            <span>▶</span> Explore title
-          </button>
-
+          <button class="explore-button" id="exploreTitle"><span>▶</span> Explore title</button>
+          <button class="watched-button" id="markWatched">✓ Mark as watched</button>
           <button class="save-button" id="savePick" aria-label="Save today's pick" aria-pressed="false">
             <svg viewBox="0 0 24 24">
               <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"></path>
@@ -86,15 +67,10 @@
         </div>
       </div>
 
-
       <div class="hero-controls">
         <div class="slide-indicators">
-          <span class="current"></span>
-          <span></span>
-          <span></span>
-          <span></span>
+          <span class="current"></span><span></span><span></span><span></span>
         </div>
-
         <div class="video-controls">
           <button id="muteVideo" aria-label="Unmute video">⌁<small>×</small></button>
           <button id="pauseVideo" aria-label="Pause video">Ⅱ</button>
@@ -107,7 +83,6 @@
         <h2>Recently watched</h2>
         <a href="#">See all <span>→</span></a>
       </div>
-
       <div class="recent-row" id="recentRow">
         <button class="row-next" aria-label="Scroll recently watched right">›</button>
       </div>
@@ -115,39 +90,94 @@
 
     <section class="content-section discover-section" id="discover">
       <h2>Discover</h2>
-
       <div class="discover-grid">
         <a class="discover-card" href="#">
           <img src="assets/images/picked-for-you.jpg" alt="">
           <span class="discover-icon compass">✧</span>
-          <span class="discover-copy">
-            <b>Picked for you</b>
-            <small>Based on your interests</small>
-          </span>
+          <span class="discover-copy"><b>Picked for you</b><small>Based on your interests</small></span>
         </a>
-
         <a class="discover-card" href="#">
           <img src="assets/images/trending.jpg" alt="">
           <span class="discover-icon flame">♨</span>
-          <span class="discover-copy">
-            <b>Trending</b>
-            <small>What's everyone watching</small>
-          </span>
+          <span class="discover-copy"><b>Trending</b><small>What's everyone watching</small></span>
         </a>
-
         <a class="discover-card" href="#">
           <img src="assets/images/outside-usual.jpg" alt="">
           <span class="discover-icon dice">⚄</span>
-          <span class="discover-copy">
-            <b>Outside your usual</b>
-            <small>Something different, just for you</small>
-          </span>
+          <span class="discover-copy"><b>Outside your usual</b><small>Something different, just for you</small></span>
         </a>
       </div>
     </section>
-  </main>
 
+    <section class="details-page" id="detailsPage" hidden>
+      <div class="details-backdrop" id="detailsBackdrop">
+        <div class="details-backdrop-overlay"></div>
+      </div>
+
+      <div class="details-topbar">
+        <button class="details-back-button" id="backToHome"><span>←</span> Back to SeePort</button>
+        <span class="details-brand">See<span>Port</span><i>.</i></span>
+      </div>
+
+      <section class="details-hero">
+        <div class="details-poster-wrap">
+          <img id="detailsPoster" src="" alt="Title poster">
+        </div>
+        <div class="details-information">
+          <span class="details-eyebrow" id="detailsType">MOVIE</span>
+          <h1 id="detailsTitle">Title name</h1>
+          <div class="details-metadata" id="detailsMetadata"></div>
+          <div class="details-genres" id="detailsGenres"></div>
+          <p class="details-overview" id="detailsOverview"></p>
+          <div class="details-actions">
+            <button id="detailsWatched" class="details-action primary">✓ Mark as Watched</button>
+            <button id="detailsWatchlist" class="details-action">+ Watchlist</button>
+            <button id="detailsFavourite" class="details-action">♡ Favourite</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-section" id="detailsTrailerSection">
+        <div class="details-section-heading">
+          <span>01 / EXPERIENCE</span>
+          <h2>Watch the trailer</h2>
+        </div>
+        <div class="details-trailer" id="detailsTrailer"></div>
+      </section>
+
+      <section class="details-section">
+        <div class="details-section-heading">
+          <span>02 / THE PEOPLE</span>
+          <h2>Cast & Characters</h2>
+          <p class="details-director" id="detailsDirector"></p>
+        </div>
+        <div class="details-cast-row" id="detailsCast"></div>
+      </section>
+
+      <section class="details-section">
+        <div class="details-section-heading">
+          <span>05 / KEEP EXPLORING</span>
+          <h2>More like this</h2>
+        </div>
+        <div class="details-recommendations" id="detailsRecommendations"></div>
+      </section>
+    </section>
+
+    <div id="cinematicTransition" class="cinematic-transition" aria-hidden="true">
+      <div class="transition-atmosphere" aria-hidden="true"></div>
+      <div class="transition-effects" aria-hidden="true">
+        <div class="effect-scan-line"></div>
+        <div class="effect-scan-frame"></div>
+        <div class="effect-particle-layer"></div>
+      </div>
+      <div class="transition-content">
+        <span id="transitionEyebrow">OPENING</span>
+        <h1 id="transitionTitle"></h1>
+        <div class="transition-line"></div>
+      </div>
+      <button id="skipTransition" type="button">SKIP</button>
+    </div>
+  </main>
   <script src="js/app.js"></script>
 </body>
-
 </html>
